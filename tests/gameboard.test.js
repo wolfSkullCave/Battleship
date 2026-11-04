@@ -87,12 +87,35 @@ describe("Gameboard", () => {
     });
 
     describe("out-of-bounds placement", () => {
-      // Deferred: Gameboard.placeShip currently validates only the start
-      // coordinate, not the ship's full footprint. Enable these once
-      // ship-length bounds checking exists.
-      test.todo("rejects a ship that would extend past the right edge");
-      test.todo("rejects a ship that would extend past the bottom edge");
-      test.todo("does not partially place a rejected ship");
+      test("rejects a ship that would extend past the right edge", () => {
+        const board = new Gameboard();
+
+        expect(() =>
+          board.placeShip(new Ship(4), { row: 0, col: 8 }, "horizontal"),
+        ).toThrow();
+      });
+
+      test("rejects a ship that would extend past the bottom edge", () => {
+        const board = new Gameboard();
+
+        expect(() =>
+          board.placeShip(new Ship(4), { row: 7, col: 0 }, "vertical"),
+        ).toThrow();
+      });
+
+      test("does not partially place a rejected ship", () => {
+        const board = new Gameboard();
+
+        expect(() =>
+          board.placeShip(new Ship(4), { row: 2, col: 8 }, "horizontal"),
+        ).toThrow();
+
+        board.shipGrid.forEach((row) => {
+          row.forEach((cell) => {
+            expect(cell).toBeNull();
+          });
+        });
+      });
 
       test.each([
         ["right edge", { row: 0, col: 6 }, "horizontal"],
@@ -108,7 +131,17 @@ describe("Gameboard", () => {
       );
     });
 
-    test.todo("rejects a ship that overlaps an already placed ship");
+    test("rejects a ship that overlaps an already placed ship", () => {
+      const board = new Gameboard();
+      const carrier = new Ship(5);
+      const battleship = new Ship(4);
+
+      board.placeShip(carrier, { row: 1, col: 1 }, "vertical");
+
+      expect(() =>
+        board.placeShip(battleship, { row: 1, col: 1 }, "horizontal"),
+      ).toThrow();
+    });
   });
 
   describe("receiveAttack", () => {
