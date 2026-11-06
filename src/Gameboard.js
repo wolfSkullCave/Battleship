@@ -7,8 +7,8 @@ export default class Gameboard {
   }
 
   placeShip(ship, coords = {}, orientation = "horizontal") {
-    const cells = [];
     const { row, col } = coords;
+    const cells = [];
 
     if (orientation === "horizontal") {
       for (let i = 0; i < ship.length; i++) {
@@ -47,8 +47,55 @@ export default class Gameboard {
     });
   }
 
+  recieveAttack(coords = {}) {
+    const { row, col } = coords;
+    let ship = this.shipGrid[row][col];
+
+    if (this.validateCoords({ row, col }) === false)
+      throw new Error(`Coordinates out of range: [${row},${col}]`);
+
+    // Check if coords have already been shot at
+    if (this.battleGrid[row][col] !== null)
+      throw new Error(
+        `Invalid Coordinates: [${row}, ${col}]. You have already shot this coordinate.`,
+      );
+
+    if (ship) {
+      ship.hit();
+      this.battleGrid[row][col] = true;
+      return true;
+    } else {
+      this.battleGrid[row][col] = false;
+      return false;
+    }
+  }
+
+  // allSunk() {
+  //   const ships = new Set(this.shipGrid.flat().filter(Boolean));
+  //   return ships.size > 0 && [...ships].every((ship) => ship.isSunk());
+  // }
+
   // helpers
   createBoard() {
     return Array.from({ length: 10 }, () => Array(10).fill(null));
+  }
+
+  validateCoords(coords = {}) {
+    switch (coords) {
+      case coords.row < 0:
+        return false;
+        break;
+      case coords.row > 9:
+        return false;
+        break;
+      case coords.col < 0:
+        return false;
+        break;
+      case coords.col > 9:
+        return false;
+        break;
+      default:
+        return true;
+    }
   }
 }

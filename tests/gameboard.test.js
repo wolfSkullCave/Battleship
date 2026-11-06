@@ -145,10 +145,35 @@ describe("Gameboard", () => {
   });
 
   describe("receiveAttack", () => {
-    test.todo("registers a hit when a ship occupies the attacked coordinate");
-    test.todo("registers a miss when no ship occupies the attacked coordinate");
-    test.todo("records missed attacks");
-    test.todo("ignores or reports an attack on a coordinate already targeted");
+    let board;
+    beforeEach(() => {
+      board = new Gameboard();
+      const carrier = new Ship(5);
+
+      board.placeShip(carrier, { row: 1, col: 1 }, "vertical");
+    });
+
+    test("registers a hit when a ship occupies the attacked coordinate", () => {
+      const shot = board.recieveAttack({ row: 1, col: 1 });
+      expect(shot).toBe(true);
+    });
+
+    test("registers a miss when no ship occupies the attacked coordinate", () => {
+      const shot = board.recieveAttack({ row: 1, col: 2 });
+      expect(shot).toBe(false);
+    });
+
+    test("records missed attacks", () => {
+      board.recieveAttack({ row: 1, col: 2 });
+      expect(board.battleGrid[1][2]).toBe(false);
+    });
+
+    test("ignores or reports an attack on a coordinate already targeted", () => {
+      board.recieveAttack({ row: 1, col: 1 });
+      expect(() => {
+        board.recieveAttack({ row: 1, col: 1 });
+      }).toThrow();
+    });
   });
 
   describe("game state", () => {
