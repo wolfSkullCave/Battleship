@@ -70,10 +70,10 @@ export default class Gameboard {
     }
   }
 
-  // allSunk() {
-  //   const ships = new Set(this.shipGrid.flat().filter(Boolean));
-  //   return ships.size > 0 && [...ships].every((ship) => ship.isSunk());
-  // }
+  allSunk() {
+    const ships = new Set(this.shipGrid.flat().filter(Boolean));
+    return [...ships].every((ship) => ship.isSunk());
+  }
 
   // helpers
   createBoard() {

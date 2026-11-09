@@ -177,7 +177,23 @@ describe("Gameboard", () => {
   });
 
   describe("game state", () => {
-    test.todo("reports false when not all ships have been sunk");
-    test.todo("reports true once all placed ships have been sunk");
+    let board;
+    beforeEach(() => {
+      board = new Gameboard();
+      const destroyer = new Ship(2);
+
+      board.placeShip(destroyer, { row: 1, col: 1 }, "horizontal");
+    });
+
+    test("reports false when not all ships have been sunk", () => {
+      const isSunk = board.allSunk();
+      expect(isSunk).toBe(false);
+    });
+    test("reports true once all placed ships have been sunk", () => {
+      board.recieveAttack({ row: 1, col: 1 });
+      board.recieveAttack({ row: 1, col: 2 });
+
+      expect(board.allSunk()).toBe(true);
+    });
   });
 });
