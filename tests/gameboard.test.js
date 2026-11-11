@@ -196,4 +196,18 @@ describe("Gameboard", () => {
       expect(board.allSunk()).toBe(true);
     });
   });
+
+  describe("validate coordinates", () => {
+    test("Invalid coordinates", () => {
+      const board = new Gameboard();
+
+      expect(board.validateCoords({ row: -1, col: -1 })).toBe(false);
+      expect(board.validateCoords({ row: 1, col: -1 })).toBe(false);
+      expect(board.validateCoords({ row: -1, col: 1 })).toBe(false);
+
+      expect(board.validateCoords({ row: 10, col: 10 })).toBe(false);
+      expect(board.validateCoords({ row: 1, col: 10 })).toBe(false);
+      expect(board.validateCoords({ row: 10, col: 1 })).toBe(false);
+    });
+  });
 });

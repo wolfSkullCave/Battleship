@@ -1,4 +1,4 @@
-import Ship from "./Ship";
+import Ship from "./Ship.js";
 
 export default class Gameboard {
   constructor() {
@@ -49,7 +49,6 @@ export default class Gameboard {
 
   recieveAttack(coords = {}) {
     const { row, col } = coords;
-    let ship = this.shipGrid[row][col];
 
     if (this.validateCoords({ row, col }) === false)
       throw new Error(`Coordinates out of range: [${row},${col}]`);
@@ -60,6 +59,7 @@ export default class Gameboard {
         `Invalid Coordinates: [${row}, ${col}]. You have already shot this coordinate.`,
       );
 
+    const ship = this.shipGrid[row][col];
     if (ship) {
       ship.hit();
       this.battleGrid[row][col] = true;
@@ -75,27 +75,39 @@ export default class Gameboard {
     return [...ships].every((ship) => ship.isSunk());
   }
 
+  getShipPositions() {
+    const positions = new Map();
+
+    this.shipGrid.forEach((row, r) => {
+      row.forEach((ship, c) => {
+        if (!ship) return;
+        if (!positions.has(ship)) positions.set(ship, []);
+        positions.get(ship).push({ row: r, col: c });
+      });
+    });
+
+    return positions;
+  }
+
+  getBoardAttacks() {
+    const positions = new Map();
+
+    this.battleGrid.forEach((row, r) => {});
+  }
+
   // helpers
   createBoard() {
     return Array.from({ length: 10 }, () => Array(10).fill(null));
   }
 
   validateCoords(coords = {}) {
-    switch (coords) {
-      case coords.row < 0:
-        return false;
-        break;
-      case coords.row > 9:
-        return false;
-        break;
-      case coords.col < 0:
-        return false;
-        break;
-      case coords.col > 9:
-        return false;
-        break;
-      default:
-        return true;
-    }
+    const { row, col } = coords;
+    if (row < 0) return false;
+    if (col < 0) return false;
+
+    if (row > 9) return false;
+    if (col > 9) return false;
+
+    return true;
   }
 }
