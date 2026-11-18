@@ -2,3 +2,32 @@ body {
   font-family: sans-serif;
   background: #f4f4f4;
 }
+
+.container {
+  display: flex;
+  justify-content: space-evenly;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  width: min(90vmin, 500px);
+  aspect-ratio: 1;
+}
+
+.cell {
+  border: 1px solid white;
+  background-color: #a6d3fe9c;
+}
+
+.cell.hit {
+  background-color: red;
+}
+
+.cell.miss {
+  background-color: grey;
+}
+
+.ship {
+  background-color: blue;
+}

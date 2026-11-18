@@ -1,6 +1,7 @@
 import Player from "./Player.js";
 import Ship from "./Ship.js";
 import Gameboard from "./Gameboard.js";
+import getRandomInt from "./getRandomInt.js";
 
 const one = new Player("human");
 const two = new Player("computer");
@@ -14,15 +15,17 @@ const two = new Player("computer");
 const horizontal = "horizontal";
 const vertical = "vertical";
 
-one.board.placeShip(new Ship(2), { row: 0, col: 0 }, horizontal);
-two.board.placeShip(new Ship(2), { row: 0, col: 0 }, vertical);
+let coords = { row: getRandomInt(), col: getRandomInt() };
+
+one.board.placeShip(new Ship(2), coords, horizontal);
+two.board.placeShip(new Ship(2), coords, vertical);
 
 // attacks
-one.attack({ row: 0, col: 0 });
+one.attack(coords);
 two.reciveAttack(one.attacks[0]);
 
-two.reciveAttack({ row: 0, col: 1 });
-two.reciveAttack({ row: 1, col: 0 });
+two.reciveAttack(coords);
+two.reciveAttack(coords);
 
 // board state
 console.log("Player One:", one.board.getShipPositions());
