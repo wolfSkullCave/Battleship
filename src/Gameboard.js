@@ -86,7 +86,7 @@ export default class Gameboard {
       });
     });
 
-    return positions;
+    return positions; //{ship,coords}
   }
 
   getBoardAttacks() {

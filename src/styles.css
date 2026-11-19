@@ -29,5 +29,25 @@ body {
 }
 
 .ship {
+  background-color: grey;
+}
+
+.carrier {
+  background-color: yellow;
+}
+
+.battleship {
   background-color: blue;
+}
+
+.cruiser {
+  background-color: green;
+}
+
+.submarine {
+  background-color: black;
+}
+
+.destroyer {
+  background-color: orange;
 }
