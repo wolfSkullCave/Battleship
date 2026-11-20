@@ -3,7 +3,7 @@ import Ship from "./Ship.js";
 export default class Gameboard {
   constructor() {
     this.shipGrid = this.createBoard();
-    this.battleGrid = this.createBoard();
+    this.attacksGrid = this.createBoard();
   }
 
   placeShip(ship, coords = {}, orientation = "horizontal") {
@@ -54,7 +54,7 @@ export default class Gameboard {
       throw new Error(`Coordinates out of range: [${row},${col}]`);
 
     // Check if coords have already been shot at
-    if (this.battleGrid[row][col] !== null)
+    if (this.attacksGrid[row][col] !== null)
       throw new Error(
         `Invalid Coordinates: [${row}, ${col}]. You have already shot this coordinate.`,
       );
@@ -62,10 +62,10 @@ export default class Gameboard {
     const ship = this.shipGrid[row][col];
     if (ship) {
       ship.hit();
-      this.battleGrid[row][col] = true;
+      this.attacksGrid[row][col] = true;
       return true;
     } else {
-      this.battleGrid[row][col] = false;
+      this.attacksGrid[row][col] = false;
       return false;
     }
   }
@@ -92,7 +92,7 @@ export default class Gameboard {
   getBoardAttacks() {
     const positions = new Map();
 
-    this.battleGrid.forEach((row, r) => {});
+    this.attacksGrid.forEach((row, r) => {});
   }
 
   // helpers

@@ -8,6 +8,7 @@ export default function placeShipsRandomly(board) {
     let placed = false;
     while (!placed) {
       const orientation = Math.random() < 0.5 ? "vertical" : "horizontal";
+
       const vertical = orientation === "vertical";
       const coords = {
         row: getRandomInt(0, vertical ? 10 - length : 10),
