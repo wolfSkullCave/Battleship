@@ -5,26 +5,41 @@
     <title>Webpack Template</title>
   </head>
   <body>
-    <div class="container">
-      <div class="tactical">
-        <h2>Player grid</h2>
-        <p>Carrier 5</p>
-        <p>Battleship 4</p>
-        <p>Cruiser 3</p>
-        <p>Submarine 3</p>
-        <p>Destroyer 2</p>
+    <div class="grid-container">
+      <h1 class="full-width">Battle Ships</h1>
+      <div class="box-1">
+        <div class="tactical">
+          <h2>Player grid</h2>
+          <p>Carrier 5</p>
+          <p>Battleship 4</p>
+          <p>Cruiser 3</p>
+          <p>Submarine 3</p>
+          <p>Destroyer 2</p>
+        </div>
+        <div class="gameBoard" id="player-grid"></div>
       </div>
-      <div class="grid" id="player-grid"></div>
 
-      <div class="tactical">
-        <h2>Enemy grid</h2>
-        <p>Carrier 5</p>
-        <p>Battleship 4</p>
-        <p>Cruiser 3</p>
-        <p>Submarine 3</p>
-        <p>Destroyer 2</p>
+      <div class="box-1">
+        <div class="tactical">
+          <h2>Enemy grid</h2>
+          <p>Carrier 5</p>
+          <p>Battleship 4</p>
+          <p>Cruiser 3</p>
+          <p>Submarine 3</p>
+          <p>Destroyer 2</p>
+        </div>
+        <div class="gameBoard" id="enemy-grid"></div>
       </div>
-      <div class="grid" id="enemy-grid"></div>
     </div>
+
+    <section class="modal hidden full-width">
+      <div class="flex">
+        <button class="btn-close">X</button>
+      </div>
+      <div>
+        <h2>Player X wins!!</h2>
+      </div>
+    </section>
+    <div class="overlay hidden"></div>
   </body>
 </html>

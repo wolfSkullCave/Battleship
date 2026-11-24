@@ -32,7 +32,7 @@ export default class Gameboard {
 
       // out of bounds check
       if (cell.row > 9 || cell.row < 0 || cell.col > 9 || cell.col < 0)
-        throw new Error(
+        throw new OutOfBoundsError(
           `cell (${cell.row}, ${cell.col}) is not on the gameboard (less than 0 or greater than 9)`,
         );
 
@@ -51,11 +51,11 @@ export default class Gameboard {
     const { row, col } = coords;
 
     if (this.validateCoords({ row, col }) === false)
-      throw new Error(`Coordinates out of range: [${row},${col}]`);
+      throw new OutOfBoundsError(`Coordinates out of range: [${row},${col}]`);
 
     // Check if coords have already been shot at
     if (this.attacksGrid[row][col] !== null)
-      throw new Error(
+      throw new AlreadyClickedError(
         `Invalid Coordinates: [${row}, ${col}]. You have already shot this coordinate.`,
       );
 
@@ -109,5 +109,19 @@ export default class Gameboard {
     if (col > 9) return false;
 
     return true;
+  }
+}
+
+export class OutOfBoundsError extends Error {
+  constructor(message) {
+    super(message);
+    this.name = "OutOfBoundsError";
+  }
+}
+
+export class AlreadyClickedError extends Error {
+  constructor(message) {
+    super(message);
+    this.name = "AlreadyClicked";
   }
 }
