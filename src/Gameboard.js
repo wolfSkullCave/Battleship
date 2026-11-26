@@ -72,7 +72,7 @@ export default class Gameboard {
 
   allSunk() {
     const ships = new Set(this.shipGrid.flat().filter(Boolean));
-    return [...ships].every((ship) => ship.isSunk());
+    return ships.size > 0 && [...ships].every((ship) => ship.isSunk());
   }
 
   getShipPositions() {

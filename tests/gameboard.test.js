@@ -10,26 +10,26 @@ describe("Gameboard", () => {
         expect(row).toHaveLength(10);
       });
 
-      expect(board.battleGrid).toHaveLength(10);
-      board.battleGrid.forEach((row) => {
+      expect(board.attacksGrid).toHaveLength(10);
+      board.attacksGrid.forEach((row) => {
         expect(row).toHaveLength(10);
       });
     });
 
-    test("keeps shipGrid and battleGrid independent", () => {
+    test("keeps shipGrid and attacksGrid independent", () => {
       const board = new Gameboard();
 
       // outer arrays are different references
-      expect(board.shipGrid).not.toBe(board.battleGrid);
+      expect(board.shipGrid).not.toBe(board.attacksGrid);
 
       // each row is a different reference (catches Array(10).fill(sharedRow) bugs)
       board.shipGrid.forEach((row, r) => {
-        expect(row).not.toBe(board.battleGrid[r]);
+        expect(row).not.toBe(board.attacksGrid[r]);
       });
 
       // mutating one grid must not affect the other
       board.shipGrid[0][0] = "ship";
-      expect(board.battleGrid[0][0]).toBeNull();
+      expect(board.attacksGrid[0][0]).toBeNull();
     });
 
     test("starts with no ships placed", () => {
@@ -41,7 +41,7 @@ describe("Gameboard", () => {
         });
       });
 
-      board.battleGrid.forEach((row) => {
+      board.attacksGrid.forEach((row) => {
         row.forEach((cell) => {
           expect(cell).toBeNull();
         });
@@ -165,7 +165,7 @@ describe("Gameboard", () => {
 
     test("records missed attacks", () => {
       board.recieveAttack({ row: 1, col: 2 });
-      expect(board.battleGrid[1][2]).toBe(false);
+      expect(board.attacksGrid[1][2]).toBe(false);
     });
 
     test("ignores or reports an attack on a coordinate already targeted", () => {

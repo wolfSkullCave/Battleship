@@ -6,12 +6,12 @@ body {
 .grid-container {
   display: grid;
   grid-template-columns: 50% 50%;
-  gap: 2rem;
 }
 
 .box-1 {
   display: flex;
   justify-content: space-between;
+  padding: 1rem;
 }
 
 .full-width {
@@ -39,7 +39,7 @@ body {
 }
 
 .ship {
-  background-color: grey;
+  background-color: #333;
 }
 
 .carrier {

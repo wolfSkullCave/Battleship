@@ -1,20 +1,15 @@
-import Ship from "./Ship";
+export default function renderShips(domGridVar, gameBoardObj) {
+  const positions = gameBoardObj.getShipPositions();
 
-export default function renderShips(dom, gameboard) {
-  //   console.log("dom: ", dom, "gamebaord:", gameboard);
-
-  const positions = gameboard.getShipPositions();
-  // console.log("ship positions: ", positions);
-
-  for (const [ships, shipPositions] of positions) {
+  for (const [ship, shipPositions] of positions) {
     shipPositions.forEach(({ row, col }) => {
-      dom.forEach((cell) => {
-        let cellRow = cell.dataset.row;
-        let cellCol = cell.dataset.col;
+      domGridVar.forEach((cell) => {
+        const cellRow = Number(cell.dataset.row);
+        const cellCol = Number(cell.dataset.col);
 
-        if (cellRow == row && cellCol == col) {
+        if (cellRow === row && cellCol === col) {
           // cell.classList.add("ship");
-          switch (ships.length) {
+          switch (ship.length) {
             case 5:
               cell.classList.add("carrier");
               break;
