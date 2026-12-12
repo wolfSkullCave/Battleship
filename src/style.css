@@ -1,0 +1,24 @@
+.row {
+    display: flex;
+}
+
+.cell {
+    width: 36px;
+    height: 36px;
+    border: 1px solid #94a3b8;
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+}
+
+.one {
+    background-color: blue;
+}
+
+.two {
+    background-color: red;
+}
+
+.three {
+    background-color: green;
+}
