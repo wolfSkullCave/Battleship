@@ -1,72 +1,77 @@
-export default class Gameboard {
-  constructor(container, placements) {
-    this.container = container;
-    this.placements = placements;
-    this.drawBoard();
-    this.renderShips();
+export default class GameBoard {
+  constructor() {
+    this.board = this.createBoard();
+    this.shipPos = []; // [{row, col, ship, orientation}]
   }
 
-  drawBoard() {
-    for (let i = 0; i < 10; i++) {
-      const row = document.createElement("div");
-      row.classList.add("row");
+  placeShips(coords = {}, ship, orientation) {
+    const { row, col } = coords;
 
-      for (let j = 0; j < 10; j++) {
-        const cell = document.createElement("div");
-        cell.classList.add("cell");
-        cell.dataset.row = i;
-        cell.dataset.col = j;
-        cell.textContent = `${i},${j}`;
-        row.appendChild(cell);
+    if (this.validateCoords(coords) === false)
+      throw new Error("Coordinates invalid");
+
+    for (let i = 0; i < ship.length; i++) {
+      if (orientation == "horizontal") {
+        this.board[row][col + i].content = ship;
       }
-
-      this.container.appendChild(row);
+      if (orientation == "vertical") {
+        this.board[row + i][col].content = ship;
+      }
     }
-  }
 
-  renderShips() {
-    const cells = this.container.querySelectorAll(".cell");
-
-    this.placements.forEach((pos) => {
-      if (pos.orientation == "horizontal") {
-        for (let i = 0; i < pos.ship.length; i++) {
-          this.assignShipClass(
-            cells,
-            pos.row,
-            pos.col + i,
-            pos.ship.length,
-          );
-        }
-      }
-
-      if (pos.orientation == "vertical") {
-        for (let i = 0; i < pos.ship.length; i++) {
-          this.assignShipClass(
-            cells,
-            pos.row + i,
-            pos.col,
-            pos.ship.length,
-          );
-        }
-      }
+    this.shipPos.push({
+      row: row,
+      col: col,
+      ship: ship,
+      orientation: orientation,
     });
   }
 
-  assignShipClass(cells, row, col, length) {
-    cells.forEach((cell) => {
-      if (cell.dataset.row == row && cell.dataset.col == col) {
-        switch (length) {
-          case 1:
-            cell.classList.add("one");
-            break;
-          case 2:
-            cell.classList.add("two");
-            break;
-          case 3:
-            cell.classList.add("three");
-            break;
-        }
+  recieveAttack(coords) {
+    if (this.validateCoords(coords) === false)
+      throw new Error("Coordinates invalid");
+
+    const { row, col } = coords;
+    const ship = this.board[row][col];
+
+    if (ship.content === undefined) ship.clicked = true;
+    else ship.clicked = true;
+    ship.content.hit();
+  }
+
+  allSunk() {
+    const ships = new Set(this.board);
+    let sunkShips = 0;
+    let lives = 0;
+
+    ships.forEach((ship) => {
+      if (ship.content && ship.content.isSunk()) {
+        sunkShips += 1;
       }
+
+      if (ship.content) lives += 1;
     });
+
+    if (sunkShips >= lives) return true;
+    return false;
+  }
+
+  // helper functions
+  createBoard() {
+    const rows = 10;
+    const cols = 10;
+    return Array.from({ length: rows }, () =>
+      new Array(cols).fill({ clicked: false, content: undefined }),
+    );
+  }
+
+  validateCoords(coords) {
+    const { row, col } = coords;
+
+    if (row < 0 || row > 9) return false;
+    if (col < 0 || col > 9) return false;
+    if (this.board[row][col].clicked === true) return false;
+
+    return true;
   }
 }

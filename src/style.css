@@ -22,3 +22,8 @@
 .three {
     background-color: green;
 }
+
+.container {
+    display: flex;
+    gap: 4rem;
+}
