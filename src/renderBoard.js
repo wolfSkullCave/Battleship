@@ -8,6 +8,7 @@ function drawBoard(container) {
       cell.classList.add("cell");
       cell.dataset.row = i;
       cell.dataset.col = j;
+      cell.dataset.clicked = false;
       cell.textContent = `${i},${j}`;
 
       row.appendChild(cell);

@@ -17,7 +17,7 @@ const enemyPlacements = [
 const human = new Player("human");
 const computer = new Player("computer");
 
-// assign ship placements to player class
+// assign ship placements to player classes
 placements.forEach((pos) => {
   human.board.placeShips(
     { row: pos.row, col: pos.col },
@@ -42,6 +42,57 @@ drawBoard(playerGrid);
 drawBoard(enemyGrid);
 
 renderShips(playerGrid.querySelectorAll(".cell"), human.board.shipPos);
-// renderShips(enemyGrid.querySelectorAll(".cell"), computer.board.shipPos);
+renderShips(enemyGrid.querySelectorAll(".cell"), computer.board.shipPos);
 
+// game logic starts
+let gameover = false;
 let player = human;
+
+while (!gameover) {
+  if (player.board.allSunk()) gameover = true;
+  player = player === human ? computer : human;
+}
+
+//////////////////////////////////////////////////////////////
+
+const cells = document.querySelectorAll(".cell");
+
+cells.forEach((cell) => {
+  cell.addEventListener("click", () => {
+    if (cell.dataset.clicked === true) return;
+
+    const row = Number(cell.dataset.row);
+    const col = Number(cell.dataset.col);
+    const match = hitDetection(row, col, player.board.getShipPos());
+    markCoord({ row, col }, match);
+
+    cell.dataset.clicked = true;
+  });
+});
+
+function hitDetection(row, col, shipPos) {
+  let match = false;
+  shipPos.forEach((ship) => {
+    if (ship[0] === row && ship[1] === col) match = true;
+  });
+  return match;
+}
+
+function markCoord(coord, match) {
+  const cells = document.querySelectorAll(".cell");
+  let matchedCell = undefined;
+
+  cells.forEach((cell) => {
+    if (cell.dataset.row == coord.row && cell.dataset.col == coord.col) {
+      matchedCell = cell;
+    }
+  });
+
+  if (match) {
+    matchedCell.classList.add("hit");
+  } else {
+    matchedCell.classList.add("miss");
+  }
+}
+
+console.log("ship positions:", computer.board.getShipPos());

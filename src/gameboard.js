@@ -56,6 +56,24 @@ export default class GameBoard {
     return false;
   }
 
+  getShipPos() {
+    let arr = [];
+
+    this.shipPos.forEach((pos) => {
+      for (let i = 0; i < pos.ship.length; i++) {
+        if (pos.orientation === "horizontal") {
+          arr.push([pos.row, pos.col + i]);
+        }
+
+        if (pos.orientation === "vertical") {
+          arr.push([pos.row + i, pos.col]);
+        }
+      }
+    });
+
+    return arr;
+  }
+
   // helper functions
   createBoard() {
     const rows = 10;

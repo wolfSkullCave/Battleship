@@ -27,3 +27,11 @@
     display: flex;
     gap: 4rem;
 }
+
+.miss {
+    background-color: darkgray;
+}
+
+.hit {
+    background-color: goldenrod;
+}
