@@ -27,33 +27,34 @@ export default class GameBoard {
     });
   }
 
-  recieveAttack(coords) {
+  receiveAttack(coords) {
     if (this.validateCoords(coords) === false)
       throw new Error("Coordinates invalid");
 
     const { row, col } = coords;
     const ship = this.board[row][col];
 
-    if (ship.content === undefined) ship.clicked = true;
-    else ship.clicked = true;
-    ship.content.hit();
+    let hit = false;
+
+    if (ship.content) {
+      ship.content.hit();
+      hit = true;
+    }
+
+    ship.clicked = true;
+    return hit;
   }
 
   allSunk() {
-    const ships = new Set(this.board);
-    let sunkShips = 0;
-    let lives = 0;
+    const ships = new Set();
 
-    ships.forEach((ship) => {
-      if (ship.content && ship.content.isSunk()) {
-        sunkShips += 1;
-      }
-
-      if (ship.content) lives += 1;
+    this.board.forEach((row) => {
+      row.forEach((cell) => {
+        if (cell.content !== undefined) ships.add(cell.content);
+      });
     });
 
-    if (sunkShips >= lives) return true;
-    return false;
+    return ships.size > 0 && [...ships].every((ship) => ship.isSunk());
   }
 
   getShipPos() {
@@ -79,7 +80,10 @@ export default class GameBoard {
     const rows = 10;
     const cols = 10;
     return Array.from({ length: rows }, () =>
-      new Array(cols).fill({ clicked: false, content: undefined }),
+      Array.from({ length: cols }, () => ({
+        clicked: false,
+        content: undefined,
+      })),
     );
   }
 

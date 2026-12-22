@@ -1,4 +1,4 @@
-class Ship {
+export default class Ship {
   constructor(length) {
     this.length = length;
     this.hitPoints = 0;
@@ -9,7 +9,6 @@ class Ship {
   }
 
   isSunk() {
-    if (this.length >= this.hitPoints) return true;
-    return false;
+    return this.hitPoints >= this.length;
   }
 }
