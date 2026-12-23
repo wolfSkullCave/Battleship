@@ -64,6 +64,7 @@ enemyGrid.querySelectorAll(".cell").forEach((cell) => {
 
     if (enemy.gameboard.allSunk()) {
       gameover = true;
+      gameoverModal();
       return;
     }
 
@@ -88,7 +89,8 @@ function computerAttack() {
 
   if (availableCells.length === 0) return;
 
-  const cell = availableCells[Math.floor(Math.random() * availableCells.length)];
+  const cell =
+    availableCells[Math.floor(Math.random() * availableCells.length)];
   const row = Number(cell.dataset.row);
   const col = Number(cell.dataset.col);
   const match = attack(enemy, row, col);
@@ -98,6 +100,7 @@ function computerAttack() {
 
   if (enemy.gameboard.allSunk()) {
     gameover = true;
+    gameoverModal();
     return;
   }
 
@@ -115,4 +118,18 @@ function markCoord(cell, match) {
   } else {
     cell.classList.add("miss");
   }
+}
+
+function gameoverModal() {
+  const modal = document.getElementById("game-modal");
+  const closeBtn = document.getElementById("close-modal");
+
+  closeBtn.addEventListener("click", () => modal.close());
+
+  // Optional: close when clicking the dimmed backdrop outside the box
+  modal.addEventListener("click", (event) => {
+    if (event.target === modal) modal.close();
+  });
+
+  modal.showModal();
 }
