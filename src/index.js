@@ -52,6 +52,7 @@ let enemy = computer;
 
 //////////////////////////////////////////////////////////////
 
+// Turn logic
 enemyGrid.querySelectorAll(".cell").forEach((cell) => {
   cell.addEventListener("click", () => {
     if (gameover || player !== human || cell.dataset.clicked === "true") return;
