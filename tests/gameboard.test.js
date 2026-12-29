@@ -1,5 +1,5 @@
-import GameBoard from "./gameboard.js";
-import Ship from "./ship.js";
+import GameBoard from "../src/gameboard.js";
+import Ship from "../src/ship.js";
 
 test("receiveAttack records misses and hits, and allSunk tracks ships", () => {
   const gameboard = new GameBoard();
