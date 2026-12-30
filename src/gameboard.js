@@ -13,6 +13,7 @@ export default class GameBoard {
     for (let i = 0; i < ship.length; i++) {
       if (orientation == "horizontal") {
         this.board[row][col + i].content = ship;
+        // console.log(ship);
       }
       if (orientation == "vertical") {
         this.board[row + i][col].content = ship;

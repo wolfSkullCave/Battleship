@@ -24,3 +24,12 @@ test("board cells track clicks independently", () => {
   expect(gameboard.board[0][0].clicked).toBe(true);
   expect(gameboard.board[0][1].clicked).toBe(false);
 });
+
+test("placing a ship outside the board throws an out-of-bounds error", () => {
+  const gameboard = new GameBoard();
+  const ship = new Ship(3);
+
+  expect(() =>
+    gameboard.placeShips({ row: 9, col: 9 }, ship, "vertical"),
+  ).toThrow("Ship placement out of bounds");
+});

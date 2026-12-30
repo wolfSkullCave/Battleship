@@ -1,19 +1,20 @@
-import { drawBoard, renderShips } from "./renderBoard.js";
+import {
+  drawBoard,
+  renderShips,
+  gameoverModal,
+  markCoord,
+} from "./renderBoard.js";
 import "./style.css";
 import Player from "./player.js";
 import Ship from "./ship.js";
+import resetBoard from "./resetboard.js";
 
-const placements = [
-  { row: 2, col: 3, orientation: "horizontal", ship: new Ship(2) },
-  { row: 5, col: 1, orientation: "vertical", ship: new Ship(3) },
-  { row: 5, col: 5, orientation: "vertical", ship: new Ship(1) },
-];
+// const placements = [
+//   { row: 2, col: 3, orientation: "horizontal", ship: new Ship(1) },
+// ];
 
-const enemyPlacements = [
-  { row: 0, col: 0, orientation: "horizontal", ship: new Ship(2) },
-  { row: 3, col: 1, orientation: "vertical", ship: new Ship(3) },
-  { row: 8, col: 5, orientation: "horizontal", ship: new Ship(1) },
-];
+const placements = resetBoard();
+const enemyPlacements = resetBoard();
 
 const human = new Player("human");
 const computer = new Player("computer");
@@ -50,8 +51,6 @@ let gameover = false;
 let player = human;
 let enemy = computer;
 
-//////////////////////////////////////////////////////////////
-
 // Turn logic
 enemyGrid.querySelectorAll(".cell").forEach((cell) => {
   cell.addEventListener("click", () => {
@@ -60,19 +59,19 @@ enemyGrid.querySelectorAll(".cell").forEach((cell) => {
     const row = Number(cell.dataset.row);
     const col = Number(cell.dataset.col);
     const match = attack(enemy, row, col);
-    cell.dataset.clicked = true;
     markCoord(cell, match);
 
     if (enemy.gameboard.allSunk()) {
       gameover = true;
-      gameoverModal();
+      gameoverModal(player);
       return;
     }
 
     if (!match) {
       player = computer;
       enemy = human;
-      window.setTimeout(computerAttack, 300);
+      // window.setTimeout(() => computerAttackRandom({ row: 2, col: 3 }), 300);
+      window.setTimeout(computerAttackRandom, 300);
     }
   });
 });
@@ -81,7 +80,7 @@ function attack(target, row, col) {
   return target.gameboard.receiveAttack({ row, col });
 }
 
-function computerAttack() {
+function computerAttackRandom(coord) {
   if (gameover) return;
 
   const availableCells = [
@@ -90,47 +89,43 @@ function computerAttack() {
 
   if (availableCells.length === 0) return;
 
-  const cell =
-    availableCells[Math.floor(Math.random() * availableCells.length)];
+  let cell;
+
+  if (coord) {
+    for (let i = 0; i < availableCells.length; i++) {
+      const availableCell = availableCells[i];
+
+      if (
+        Number(availableCell.dataset.row) === coord.row &&
+        Number(availableCell.dataset.col) === coord.col
+      ) {
+        cell = availableCell;
+        break;
+      }
+    }
+  } else {
+    const randomIndex = Math.floor(Math.random() * availableCells.length);
+    cell = availableCells[randomIndex];
+  }
+
+  if (!cell) return;
+
   const row = Number(cell.dataset.row);
   const col = Number(cell.dataset.col);
   const match = attack(enemy, row, col);
 
-  cell.dataset.clicked = true;
   markCoord(cell, match);
 
   if (enemy.gameboard.allSunk()) {
     gameover = true;
-    gameoverModal();
+    gameoverModal(player);
     return;
   }
 
   if (match) {
-    window.setTimeout(computerAttack, 300);
+    window.setTimeout(computerAttackRandom, 300);
   } else {
     player = human;
     enemy = computer;
   }
-}
-
-function markCoord(cell, match) {
-  if (match) {
-    cell.classList.add("hit");
-  } else {
-    cell.classList.add("miss");
-  }
-}
-
-function gameoverModal() {
-  const modal = document.getElementById("game-modal");
-  const closeBtn = document.getElementById("close-modal");
-
-  closeBtn.addEventListener("click", () => modal.close());
-
-  // Optional: close when clicking the dimmed backdrop outside the box
-  modal.addEventListener("click", (event) => {
-    if (event.target === modal) modal.close();
-  });
-
-  modal.showModal();
 }

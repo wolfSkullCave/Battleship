@@ -19,29 +19,26 @@ function drawBoard(container) {
 }
 
 function renderShips(cells, placements) {
-  placements.forEach((pos) => {
-    if (pos.orientation == "horizontal") {
-      for (let i = 0; i < pos.ship.length; i++) {
-        let row = pos.row;
-        let col = pos.col + i;
+  for (let p = 0; p < placements.length; p++) {
+    const pos = placements[p];
 
-        assignShipClass(cells, row, col, pos.ship.length);
+    for (let i = 0; i < pos.ship.length; i++) {
+      if (pos.orientation === "horizontal") {
+        assignShipClass(cells, pos.row, pos.col + i, pos.ship.length);
+      }
+
+      if (pos.orientation === "vertical") {
+        assignShipClass(cells, pos.row + i, pos.col, pos.ship.length);
       }
     }
-    if (pos.orientation == "vertical") {
-      for (let i = 0; i < pos.ship.length; i++) {
-        let row = pos.row + i;
-        let col = pos.col;
-
-        assignShipClass(cells, row, col, pos.ship.length);
-      }
-    }
-  });
+  }
 }
 
 function assignShipClass(cells, row, col, length) {
-  cells.forEach((cell) => {
-    if (cell.dataset.row == row && cell.dataset.col == col) {
+  for (let i = 0; i < cells.length; i++) {
+    const cell = cells[i];
+
+    if (Number(cell.dataset.row) === row && Number(cell.dataset.col) === col) {
       switch (length) {
         case 1:
           cell.classList.add("one");
@@ -52,9 +49,41 @@ function assignShipClass(cells, row, col, length) {
         case 3:
           cell.classList.add("three");
           break;
+        case 4:
+          cell.classList.add("four");
+          break;
+        case 5:
+          cell.classList.add("five");
+          break;
       }
     }
-  });
+  }
 }
 
-export { drawBoard, renderShips };
+function gameoverModal(player) {
+  const modal = document.getElementById("game-modal");
+  const closeBtn = document.getElementById("close-modal");
+
+  document.getElementById("gameoverMsg").textContent =
+    player && player.type === "human" ? "You Win!" : "You lose";
+  closeBtn.addEventListener("click", () => modal.close());
+
+  // Optional: close when clicking the dimmed backdrop outside the box
+  modal.addEventListener("click", (event) => {
+    if (event.target === modal) modal.close();
+  });
+
+  modal.showModal();
+}
+
+function markCoord(cell, match) {
+  if (match) {
+    cell.classList.add("hit");
+  } else {
+    cell.classList.add("miss");
+  }
+
+  cell.dataset.clicked = "true";
+}
+
+export { drawBoard, renderShips, gameoverModal, markCoord };
